@@ -1,6 +1,6 @@
 ARG PLAYWRIGHT_VERSION
-FROM golang:1.27.4-bookworm AS go
-FROM node:26.14.0-bookworm-slim AS node
+FROM golang:1.27.5-bookworm AS go
+FROM node:26.15.0-bookworm-slim AS node
 FROM mcr.microsoft.com/playwright:v${PLAYWRIGHT_VERSION}-noble
 COPY --from=go /usr/local/go /usr/local/go
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
