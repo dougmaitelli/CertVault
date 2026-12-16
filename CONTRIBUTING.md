@@ -78,4 +78,6 @@ By submitting a contribution, you agree to license it under the [GNU Affero Gene
 
 ## Commits
 
-Use concise imperative commit subjects, such as `Prevent deletion of current ACME account`. Release notes are generated from commit messages, so user-facing commits should describe the observable change clearly.
+Run `make hooks` to install or refresh the [shared Git hooks](https://github.com/dougmaitelli/gh-actions/tree/latest) from the same `latest` branch that CI uses. This sets the clone's `core.hooksPath`. The hooks run offline between updates. Direct pushes to `master` are allowed. CI checks every commit pushed to `master` and checks PR titles on creation and edits. Squash PRs using their validated title.
+
+Use `type: description` or `type(scope): description`, for example `fix(acme): prevent deletion of the current ACME account`. Allowed types are `feat`, `fix`, `security`, `perf`, `refactor`, `build`, `docs`, `test`, `ci`, `chore`, and `style`. Mark breaking commits with `!` before the colon or a `BREAKING CHANGE:` footer. For breaking PRs, put `!` in the title (for example, `fix(api)!: remove the old endpoint`) so the marker survives squash merging. Describe user-visible behavior: release notes come from these messages.

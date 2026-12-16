@@ -2,6 +2,9 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /web
+    commit-message:
+      prefix: build(deps)
+      prefix-development: build(deps-dev)
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
@@ -54,6 +57,8 @@ updates:
       - dependencies
   - package-ecosystem: npm
     directory: /e2e
+    commit-message:
+      prefix: test(deps)
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
@@ -98,6 +103,8 @@ updates:
       - dependencies
   - package-ecosystem: npm
     directory: /docs
+    commit-message:
+      prefix: docs(deps)
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
@@ -124,6 +131,8 @@ updates:
       - dependencies
   - package-ecosystem: gomod
     directory: /backend
+    commit-message:
+      prefix: build(deps)
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
@@ -143,6 +152,8 @@ updates:
           - "*"
   - package-ecosystem: github-actions
     directory: /
+    commit-message:
+      prefix: ci(deps)
     schedule:
       interval: weekly
     labels:
@@ -163,6 +174,8 @@ updates:
           - "*"
   - package-ecosystem: docker
     directory: /
+    commit-message:
+      prefix: build(deps)
     schedule:
       interval: weekly
     labels:
@@ -183,6 +196,8 @@ updates:
           - "*"
   - package-ecosystem: docker
     directory: /e2e
+    commit-message:
+      prefix: test(deps)
     schedule:
       interval: weekly
     labels:

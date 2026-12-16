@@ -12,7 +12,7 @@ SHELL_SOURCES := $(wildcard web/client/*.sh web/scripts/*.sh)
 	build build-backend build-frontend test test-backend test-frontend test-e2e test-e2e-docker \
 	format format-backend format-frontend format-shell format-check \
 	format-check-backend format-check-frontend format-check-shell lint lint-backend lint-frontend \
-	vet check check-app tools clean docker config-check dev \
+	vet check check-app tools hooks clean docker config-check dev \
 	docs-install docs-dev docs-check docs-build docs-preview format-shared format-check-shared format-check-docs
 
 DEV_DIR := $(CURDIR)/.cache/dev
@@ -92,6 +92,16 @@ check: check-app format-check-docs
 check-app: format-check-backend format-check-frontend format-check-shared format-check-shell vet lint test build
 
 tools: $(GOLANGCI_LINT) $(SHFMT)
+
+hooks:
+	@set -eu; \
+		dir="$$(git rev-parse --absolute-git-dir)/gh-actions/latest"; \
+		if [ -d "$$dir/.git" ]; then \
+			git -C "$$dir" pull --ff-only; \
+		else \
+			git clone --depth 1 --branch latest https://github.com/dougmaitelli/gh-actions.git "$$dir"; \
+		fi; \
+		git config --local core.hooksPath "$$dir/hooks"
 
 $(GOLANGCI_LINT):
 	mkdir -p $(dir $(GOLANGCI_LINT))

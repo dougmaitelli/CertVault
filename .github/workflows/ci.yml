@@ -7,6 +7,11 @@ on:
   pull_request:
     branches: [master]
   workflow_dispatch:
+    inputs:
+      release_sha:
+        description: Publish a version tag only if it points to this full commit SHA. Leave blank to validate.
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -46,6 +51,16 @@ jobs:
               - '{Makefile,.golangci.yml,.prettierignore,.github/workflows/ci.yml}'
             docs:
               - '{docs/**,*.md,screenshots/**,assets/**,Makefile,.prettierignore,web/package.json,web/pnpm-lock.yaml,.github/workflows/{ci,pages}.yml}'
+
+      - name: Verify requested release revision
+        if: github.event_name == 'workflow_dispatch' && inputs.release_sha != ''
+        env:
+          RELEASE_SHA: ${{ inputs.release_sha }}
+        run: |
+          if [[ "$GITHUB_REF_TYPE" != tag || "$GITHUB_SHA" != "$RELEASE_SHA" ]]; then
+            echo "::error::Release dispatch requires a version tag pointing to the requested commit."
+            exit 1
+          fi
 
       - name: Validate release tag
         if: github.ref_type == 'tag'
@@ -100,7 +115,9 @@ jobs:
     runs-on: ubuntu-22.04
     needs: [changes, validate, ui, formatting]
     if: >-
-      always() && github.event_name == 'push' &&
+      always() &&
+      (github.event_name == 'push' ||
+       (github.event_name == 'workflow_dispatch' && github.ref_type == 'tag' && inputs.release_sha == github.sha)) &&
       needs.changes.result == 'success' &&
       !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') &&
       (github.ref_type != 'tag' || needs.ui.result == 'success') &&
