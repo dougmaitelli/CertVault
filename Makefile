@@ -94,14 +94,7 @@ check-app: format-check-backend format-check-frontend format-check-shared format
 tools: $(GOLANGCI_LINT) $(SHFMT)
 
 hooks:
-	@set -eu; \
-		dir="$$(git rev-parse --absolute-git-dir)/gh-actions/latest"; \
-		if [ -d "$$dir/.git" ]; then \
-			git -C "$$dir" pull --ff-only; \
-		else \
-			git clone --depth 1 --branch latest https://github.com/dougmaitelli/gh-actions.git "$$dir"; \
-		fi; \
-		git config --local core.hooksPath "$$dir/hooks"
+	@bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/dougmaitelli/gh-actions/latest/install-hooks.sh | sh'
 
 $(GOLANGCI_LINT):
 	mkdir -p $(dir $(GOLANGCI_LINT))
