@@ -276,6 +276,9 @@ See [Contributing](CONTRIBUTING.md) for local development and quality checks,
 and the [browser test guide](e2e/README.md) for integration testing.
 The API outline is in [`docs/openapi.yaml`](docs/openapi.yaml).
 
+See the [monthly dependency release guide](https://github.com/dougmaitelli/gh-actions#schedule-monthly-patch-releases)
+for release criteria, previews, and recovery.
+
 ## License
 
 CertVault is free software licensed under the [GNU Affero General Public License v3.0](LICENSE).
