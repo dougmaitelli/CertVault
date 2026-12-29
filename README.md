@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="CertVault — centrally managed TLS certificates" width="900">
+  <img src="assets/logo.svg" alt="CertVault: centrally managed TLS certificates" width="900">
 </p>
 
 [![CI](https://github.com/dougmaitelli/CertVault/actions/workflows/ci.yml/badge.svg)](https://github.com/dougmaitelli/CertVault/actions/workflows/ci.yml)
@@ -20,27 +20,27 @@ CertVault is a self-hosted ACME certificate controller for homelabs. It obtains 
 <tr>
 <td width="50%">
 <a href="screenshots/certificates.png"><img src="screenshots/certificates.png" alt="Certificate management dashboard"></a>
-<p><em>Certificate inventory — current health, validity, domains, key types, downloads, and manual renewal controls.</em></p>
+<p><em>Certificate inventory: current health, validity, domains, key types, downloads, and manual renewal controls.</em></p>
 </td>
 <td width="50%">
 <a href="screenshots/certificate-details.png"><img src="screenshots/certificate-details.png" alt="Certificate details and version history"></a>
-<p><em>Certificate inspection — identity, validity, downloadable artifacts, and an immutable version timeline.</em></p>
+<p><em>Certificate inspection: identity, validity, downloadable artifacts, and an immutable version timeline.</em></p>
 </td>
 </tr>
 <tr>
 <td width="50%">
 <a href="screenshots/acme-accounts.png"><img src="screenshots/acme-accounts.png" alt="ACME account management"></a>
-<p><em>ACME accounts — separate registrations and status for every certificate authority directory.</em></p>
+<p><em>ACME accounts: separate registrations and status for every certificate authority directory.</em></p>
 </td>
 <td width="50%">
 <a href="screenshots/api-keys.png"><img src="screenshots/api-keys.png" alt="Scoped API key management"></a>
-<p><em>Client access — scoped, revocable API keys with certificate allowlists and usage visibility.</em></p>
+<p><em>Client access: scoped, revocable API keys with certificate allowlists and usage visibility.</em></p>
 </td>
 </tr>
 <tr>
 <td colspan="2">
 <a href="screenshots/installation-command-default.png"><img src="screenshots/installation-command-default.png" alt="Installation command builder"></a>
-<p><em>Installation command builder — configure certificate files, destination, sync schedule, and a post-update reload command.</em></p>
+<p><em>Installation command builder: configure certificate files, destination, sync schedule, and a post-update reload command.</em></p>
 </td>
 </tr>
 </table>
@@ -150,7 +150,7 @@ docker compose up -d
 
 Open `http://localhost:8080` and sign in with the value assigned to `CERTVAULT_BOOTSTRAP_ADMIN_TOKEN`.
 
-Put CertVault behind an HTTPS reverse proxy before using it across the network—the API can return private keys and must not be exposed over plaintext HTTP.
+Put CertVault behind an HTTPS reverse proxy before using it across the network. The API can return private keys and must not be exposed over plaintext HTTP.
 
 When staging succeeds, change the directory URL to:
 
@@ -262,7 +262,7 @@ Supported events are `certificate.issued`, `certificate.renewed`, and `certifica
 
 ## Data and security model
 
-- SQLite contains metadata, hashes, history, and audit events—not raw API keys or DNS credentials.
+- SQLite contains metadata, hashes, history, and audit events, not raw API keys or DNS credentials.
 - Certificate and ACME private keys are authenticated-encrypted with the external master key.
 - Certificate versions are written through temporary files and atomic renames.
 - A failed renewal leaves the prior version untouched.

@@ -75,7 +75,7 @@ export function CertificateDetails({
       <p>{certificate.key_type.toUpperCase()}</p>
       <h4>Validity</h4>
       <p>
-        {formatDate(certificate.current_version?.not_before)} —{" "}
+        {formatDate(certificate.current_version?.not_before)} to{" "}
         {formatDate(certificate.current_version?.not_after)}{" "}
         {formatRemainingValidity(certificate.current_version?.not_after)}
       </p>
@@ -143,7 +143,7 @@ export function CertificateDetails({
                   </time>
                 </div>
                 <p>
-                  Valid {formatDate(version.not_before)} —{" "}
+                  Valid {formatDate(version.not_before)} to{" "}
                   {formatDate(version.not_after)}{" "}
                   {formatRemainingValidity(version.not_after)}
                 </p>

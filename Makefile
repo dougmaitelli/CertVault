@@ -1,10 +1,10 @@
-GOLANGCI_LINT_VERSION := v2.12.2
-GOLANGCI_LINT := $(CURDIR)/.bin/golangci-lint
+GOLANGCI_LINT_VERSION := v2.16.0
+GOLANGCI_LINT := $(CURDIR)/.bin/$(GOLANGCI_LINT_VERSION)/golangci-lint
 GOLANGCI_LINT_CACHE := $(CURDIR)/.cache/golangci-lint
 export GOLANGCI_LINT_CACHE
 
-SHFMT_VERSION := v3.14.1
-SHFMT := $(CURDIR)/.bin/shfmt
+SHFMT_VERSION := v3.15.0
+SHFMT := $(CURDIR)/.bin/$(SHFMT_VERSION)/shfmt
 SHFMT_FLAGS := -ln posix -i 2 -ci
 SHELL_SOURCES := $(wildcard web/client/*.sh web/scripts/*.sh)
 

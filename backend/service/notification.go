@@ -68,7 +68,7 @@ func (n *appriseNotifier) Notify(
 	}
 
 	payload, err := json.Marshal(apprisePayload{
-		Title: "CertVault — " + title,
+		Title: "CertVault: " + title,
 		Body:  body,
 		Type:  typeName,
 		URLs:  n.urls,

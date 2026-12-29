@@ -86,7 +86,7 @@ export function APIKeysPage({
       </div>
       {createdKey && (
         <div className="token">
-          <b>Copy this token now — it cannot be shown again.</b>
+          <b>Copy this token now. It cannot be shown again.</b>
           <code>{createdKey.token}</code>
           <button
             className={`action-button ${copied ? "copied" : ""}`}

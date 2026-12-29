@@ -8,7 +8,7 @@ ENV PATH="/usr/local/go/bin:${PATH}"
 RUN apt-get update \
     && apt-get install -y --no-install-recommends build-essential \
     && rm -rf /var/lib/apt/lists/* \
-    && npm install --global pnpm@11.24.0
+    && npm install --global pnpm@11.29.1
 WORKDIR /work/e2e
 ENV CI=true
 CMD ["sh", "-c", "pnpm install --frozen-lockfile && pnpm check && pnpm test"]

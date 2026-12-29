@@ -15,7 +15,7 @@ Thank you for helping improve CertVault. Bug reports, documentation, tests, and 
 Requirements:
 
 - Go at the version declared by `backend/go.mod`
-- Node.js 26 with pnpm 11.24.0
+- Node.js 26 with pnpm 11.29.1
 - OpenSSL for generation of local development secrets
 - Docker for container builds and the canonical browser test environment
 

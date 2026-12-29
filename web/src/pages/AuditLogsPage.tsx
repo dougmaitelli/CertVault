@@ -134,8 +134,8 @@ export function AuditLogsPage() {
                   <code>{audit.action}</code>
                 </td>
                 <td>{audit.resource}</td>
-                <td>{audit.detail ?? "—"}</td>
-                <td>{audit.ip ?? "—"}</td>
+                <td>{audit.detail ?? "-"}</td>
+                <td>{audit.ip ?? "-"}</td>
               </tr>
             ))}
             {!loading && result?.items.length === 0 && (

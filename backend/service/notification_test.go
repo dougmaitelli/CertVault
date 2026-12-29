@@ -42,7 +42,7 @@ func TestAppriseNotifierPostsDockDashCompatiblePayload(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if received.Title != "CertVault — Certificate renewed" ||
+	if received.Title != "CertVault: Certificate renewed" ||
 		received.Body != "home renewed" || received.Type != NotificationSuccess {
 		t.Fatalf("payload = %#v", received)
 	}

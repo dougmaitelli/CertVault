@@ -2,7 +2,7 @@
   "name": "@certvault/docs",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.24.0",
+  "packageManager": "pnpm@11.29.1",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -13,7 +13,6 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/starlight": "^0.43.4",
     "astro": "^7.5.3",
-    "cookie": "^2.0.2",
     "sharp": "^0.35.6"
   }
 }
